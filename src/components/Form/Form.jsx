@@ -10,7 +10,6 @@ function Form() {
 
     const {formInput} = useContext(FormContext);
 
-
     const emailRef = useRef(null);
     const passwordRef = useRef(null);
     const usernameRef = useRef(null);
@@ -20,14 +19,11 @@ function Form() {
 
     const handleFormSubmit = (event) => {
         event.preventDefault();
-        console.log(formInput)
-        // we have access to formInput, that means validations can occur here
         handleInvalidEmail();
         handleInvalidPassword();
     }
 
     const handleInvalidEmail = () => {
-        console.log("called email", formInput)
         if(!emailValidator(formInput.email)) {
             emailRef.current.setInvalid();
             emailRef.current.shake();
@@ -35,8 +31,6 @@ function Form() {
     }
 
     const handleInvalidPassword = () => {
-        console.log("called password", formInput)
-
         if(!passwordValidator(formInput.password)) {
             passwordRef.current.setInvalid();
             passwordRef.current.shake();
@@ -73,6 +67,7 @@ function Form() {
                     </div>
     
                     <input id="submit-input" type="submit" />
+                    
                 </form>
 
                 <button onClick={() => {
